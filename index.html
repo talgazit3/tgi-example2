@@ -3,24 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOLD DIGITAL // סוכנות פרסום וקריאייטיב</title>
-    <!-- פונט מודרני עם נוכחות חזקה -->
+    <title>ZEN STUDIO // ארכיטקטורה ויוקרה שקטה</title>
+    <!-- פונט עדין ונקי במיוחד -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;600&display=swap" rel="stylesheet">
     
     <style>
-        /* --- משתני עיצוב קריאייטיביים (סגנון סוכנות מדיה) --- */
+        /* --- משתני עיצוב מינימליסטיים ואורגניים --- */
         :root {
-            --bg-deep: #050508;
-            --bg-surface: #0E0F14;
-            --accent-purple: #9D4EDD; /* סגול קריאייטיב */
-            --accent-neon: #FF5A00; /* כתום אנרגטי מניע לפעולה */
-            --text-white: #FFFFFF;
-            --text-dim: #94A3B8;
-            --whatsapp-green: #25D366;
-            --radius-custom: 16px;
-            --ease-in-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --bg-cream: #FDFBF7; /* רקע שמנת חם ומרגיע */
+            --bg-card: #F5F2EB;  /* רקע פנימי מעט כהה יותר */
+            --text-main: #2C302E; /* אפור-שחור אדמתי עמוק */
+            --text-muted: #707571;
+            --accent-olive: #556B2F; /* ירוק זית מעושן עדין */
+            --border-color: rgba(44, 48, 46, 0.08);
+            --transition-fade: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
         * {
@@ -32,20 +30,17 @@
         }
 
         body {
-            background-color: var(--bg-deep);
-            color: var(--text-white);
+            background-color: var(--bg-cream);
+            color: var(--text-main);
             overflow-x: hidden;
-            /* אפקטים של תאורת אווירה מופשטת ברקע */
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 90% 80%, rgba(255, 90, 0, 0.05) 0%, transparent 45%);
+            letter-spacing: 0.5px;
         }
 
-        /* --- מערכת Reveal לגלילה חלקה --- */
+        /* --- אפקט הופעה הדרגתי ואצילי (Fade Reveal) --- */
         .reveal {
             opacity: 0;
-            transform: translateY(35px);
-            transition: all 0.6s var(--ease-in-out);
+            transform: translateY(20px);
+            transition: var(--transition-fade);
         }
 
         .reveal.active {
@@ -53,11 +48,10 @@
             transform: translateY(0);
         }
 
-        .delay-1 { transition-delay: 0.15s; }
-        .delay-2 { transition-delay: 0.3s; }
-        .delay-3 { transition-delay: 0.45s; }
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
 
-        /* --- 1. סרגל ניווט (Navbar) --- */
+        /* --- 1. סרגל ניווט מינימליסטי --- */
         header {
             position: fixed;
             top: 0;
@@ -66,592 +60,436 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 6%;
-            background: rgba(5, 5, 8, 0.8);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
+            padding: 30px 8%;
+            background: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--border-color);
         }
 
-        .brand-logo {
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: 1px;
+        .logo {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 4px;
             text-transform: uppercase;
         }
 
-        .brand-logo span {
-            color: var(--accent-neon);
-        }
-
-        .cta-header-btn {
-            background: linear-gradient(135deg, var(--accent-purple), #7B2CBF);
-            color: white;
-            border: none;
-            padding: 10px 22px;
-            border-radius: 30px;
+        .logo span {
             font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
+            color: var(--accent-olive);
         }
 
-        .cta-header-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+            list-style: none;
         }
 
-        /* --- 2. מסך פתיחה מפוצץ (Hero Section) --- */
+        .nav-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 300;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--text-main);
+        }
+
+        /* --- 2. מסך פתיחה אוורירי (Hero Section) --- */
         .hero {
             min-height: 100vh;
             display: flex;
             align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 140px 6% 60px 6%;
+            padding: 140px 8% 80px 8%;
         }
 
-        .hero-inner {
-            max-width: 900px;
-        }
-
-        .hero h1 {
-            font-size: 4.8rem;
-            font-weight: 800;
-            line-height: 1.05;
-            margin-bottom: 25px;
-            letter-spacing: -2px;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(90deg, #FF5A00, #FF9E00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.35rem;
-            color: var(--text-dim);
-            max-width: 700px;
-            margin: 0 auto 40px auto;
-            line-height: 1.6;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-        }
-
-        .primary-btn {
-            background: var(--accent-neon);
-            color: var(--bg-deep);
-            padding: 16px 36px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            border: none;
-            border-radius: var(--radius-custom);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .primary-btn:hover {
-            background: white;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(255, 90, 0, 0.3);
-        }
-
-        .secondary-btn {
-            background: transparent;
-            color: white;
-            padding: 16px 36px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: var(--radius-custom);
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .secondary-btn:hover {
-            border-color: var(--accent-purple);
-            background: rgba(157, 78, 221, 0.05);
-        }
-
-        /* --- 3. השירותים שלנו (Services Grid) --- */
-        .services-section {
-            padding: 100px 6%;
-        }
-
-        .section-title-area {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-title-area span {
-            color: var(--accent-purple);
-            text-transform: uppercase;
-            font-weight: 800;
-            font-size: 0.9rem;
-            letter-spacing: 2px;
-        }
-
-        .section-title-area h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-top: 5px;
-        }
-
-        .services-grid {
+        .hero-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .service-card {
-            background: var(--bg-surface);
-            padding: 40px 30px;
-            border-radius: var(--radius-custom);
-            border: 1px solid rgba(255,255,255,0.02);
-            transition: all 0.4s var(--ease-in-out);
-        }
-
-        .service-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(157, 78, 221, 0.2);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-        }
-
-        .icon-box {
-            font-size: 2.2rem;
-            margin-bottom: 25px;
-            display: inline-block;
-        }
-
-        .service-card h3 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            margin-bottom: 12px;
-        }
-
-        .service-card p {
-            color: var(--text-dim);
-            font-size: 1rem;
-            line-height: 1.6;
-        }
-
-        /* --- 4. סיפור הצלחה / קייס סטאדי (Case Study) --- */
-        .case-study {
-            padding: 100px 6%;
-            background: rgba(14, 15, 20, 0.5);
-        }
-
-        .case-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 80px;
             align-items: center;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .case-img {
             width: 100%;
-            height: 400px;
-            background: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop') no-repeat center center/cover;
-            border-radius: var(--radius-custom);
-            border: 1px solid rgba(255,255,255,0.05);
         }
 
-        .case-content h4 {
-            color: var(--accent-neon);
-            font-size: 1rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-
-        .case-content h3 {
-            font-size: 2.5rem;
-            font-weight: 800;
+        .hero-text h1 {
+            font-size: 3.8rem;
+            font-weight: 200;
             line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        .case-content p {
-            color: var(--text-dim);
-            font-size: 1.1rem;
-            line-height: 1.6;
+            color: var(--text-main);
             margin-bottom: 30px;
         }
 
-        .metrics-holder {
-            display: flex;
-            gap: 40px;
+        .hero-text h1 em {
+            font-style: normal;
+            font-weight: 400;
+            color: var(--accent-olive);
         }
 
-        .metric-box h5 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--text-white);
+        .hero-text p {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 500px;
         }
 
-        .metric-box p {
+        .zen-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border: 1px solid var(--text-main);
+            background: transparent;
+            color: var(--text-main);
             font-size: 0.95rem;
-            color: var(--accent-purple);
-            margin-top: -5px;
+            font-weight: 400;
+            text-decoration: none;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition-fade);
         }
 
-        /* --- 5. שיטת העבודה (The Method) --- */
-        .methodology {
-            padding: 100px 6%;
+        .zen-btn:hover {
+            background: var(--text-main);
+            color: var(--bg-cream);
         }
 
-        .steps-container {
-            display: flex;
-            justify-content: space-between;
-            gap: 30px;
-            flex-wrap: wrap;
-            margin-top: 40px;
-        }
-
-        .step-item {
-            flex: 1;
-            min-width: 240px;
-            background: var(--bg-surface);
-            padding: 35px 25px;
-            border-radius: var(--radius-custom);
+        .hero-image-container {
             position: relative;
-        }
-
-        .step-number {
-            position: absolute;
-            top: -20px; right: 25px;
-            background: var(--accent-purple);
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 1.1rem;
-            box-shadow: 0 4px 10px rgba(157, 78, 221, 0.4);
-        }
-
-        .step-item h4 {
-            font-size: 1.25rem;
-            font-weight: 800;
-            margin-top: 10px;
-            margin-bottom: 10px;
-        }
-
-        .step-item p {
-            color: var(--text-dim);
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        /* --- 6. טופס סגירה והנעה לפעולה (Footer Form) --- */
-        .closing-form-section {
-            padding: 100px 6%;
-            text-align: center;
-            background: linear-gradient(180deg, var(--bg-deep) 0%, #090A0F 100%);
-        }
-
-        .form-box {
-            max-width: 550px;
-            margin: 40px auto 0 auto;
-            background: var(--bg-surface);
-            padding: 45px 35px;
-            border-radius: var(--radius-custom);
-            border: 1px solid rgba(255,255,255,0.04);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
-        }
-
-        .form-box input, .form-box textarea {
             width: 100%;
-            padding: 16px;
-            background: #06070A;
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 8px;
-            color: white;
-            font-size: 1rem;
-            margin-bottom: 20px;
-            outline: none;
-            transition: all 0.3s ease;
+            height: 550px;
+            background: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200&auto=format&fit=crop') no-repeat center center/cover;
+            filter: grayscale(20%);
         }
 
-        .form-box input:focus, .form-box textarea:focus {
-            border-color: var(--accent-neon);
-        }
-
-        .form-box textarea {
-            height: 120px;
-            resize: none;
-        }
-
-        /* --- פוטר --- */
-        footer {
-            padding: 40px 6%;
+        /* --- 3. פילוסופיית העיצוב (Philosophy) --- */
+        .philosophy {
+            padding: 120px 8%;
+            border-top: 1px solid var(--border-color);
+            background-color: #FAF7F0;
             text-align: center;
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            border-top: 1px solid rgba(255,255,255,0.03);
         }
 
-        /* --- 📞 כפתור וואטסאפ צף קבוע פרימיום --- */
-        .whatsapp-float {
+        .philosophy-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .philosophy h2 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        /* --- 4. גלריית פרויקטים נבחרים (Minimal Portfolio) --- */
+        .portfolio {
+            padding: 120px 8%;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .portfolio-item {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 450px;
+            background-size: cover;
+            background-position: center;
+            transition: filter 0.5s ease;
+            filter: grayscale(30%);
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            filter: grayscale(0%);
+        }
+
+        .port-1 { background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop'); }
+        .port-2 { background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop'); }
+
+        .portfolio-info {
+            margin-top: 20px;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-info p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* --- 5. יצירת קשר שקטה ואלגנטית (Contact Form) --- */
+        .contact-section {
+            padding: 120px 8%;
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-container h2 {
+            font-size: 2.4rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .contact-container p {
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 45px;
+        }
+
+        .minimal-input {
+            width: 100%;
+            padding: 18px 10px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(44, 48, 46, 0.2);
+            color: var(--text-main);
+            font-size: 1rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .minimal-input:focus {
+            border-bottom-color: var(--accent-olive);
+        }
+
+        /* --- פוטר נקי --- */
+        footer {
+            padding: 60px 8%;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-cream);
+        }
+
+        /* --- ✉️ כפתור צור קשר אייקוני וסמוי מהעין --- */
+        .minimal-mail-float {
             position: fixed;
-            bottom: 30px;
-            left: 30px;
-            background: var(--whatsapp-green);
-            width: 65px;
-            height: 65px;
+            bottom: 40px;
+            left: 40px;
+            background: var(--text-main);
+            color: var(--bg-cream);
+            width: 55px;
+            height: 55px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
             z-index: 2000;
-            transition: all 0.4s var(--ease-in-out);
+            text-decoration: none;
+            transition: var(--transition-fade);
         }
 
-        .whatsapp-float:hover {
-            transform: scale(1.1) rotate(15deg);
+        .minimal-mail-float:hover {
+            transform: scale(1.05);
+            background: var(--accent-olive);
         }
 
-        .whatsapp-float svg {
-            width: 32px;
-            height: 32px;
-            fill: white;
+        .minimal-mail-float svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
         }
 
         /* =======================================================
-           📱 התאמה קיצונית לניידים (MOBILE FIRST RESPONSIVE)
+           📱 התאמה למובייל (MAGAZINE STYLE / CLEAN VERTICAL)
            ======================================================= */
-        @media (max-width: 768px) {
+        @media (max-width: 968px) {
             header {
-                padding: 15px 5%;
+                padding: 20px 6%;
+            }
+
+            .nav-menu {
+                display: none; /* הורדת הניווט העמוס לחלוטין במובייל לשמירה על מינימליזם טהור */
             }
 
             .hero {
-                padding-top: 120px;
+                padding-top: 100px;
+                padding-bottom: 60px;
             }
 
-            .hero h1 {
-                font-size: 2.6rem;
-                letter-spacing: -1px;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            .primary-btn, .secondary-btn {
-                width: 100%;
-                padding: 14px;
-            }
-
-            .section-title-area h2 {
-                font-size: 2.2rem;
-            }
-
-            /* 🌟 שדרוג חווית מובייל: הפיכת רשת השירותים הארוכה לסליידר אופקי זורם עם האצבע */
-            .services-grid {
-                display: flex;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                gap: 20px;
-                padding-bottom: 20px;
-                -webkit-overflow-scrolling: touch;
-            }
-
-            .service-card {
-                min-width: 82vw;
-                scroll-snap-align: center;
-                padding: 30px 20px;
-            }
-
-            .case-container {
+            .hero-grid {
                 grid-template-columns: 1fr;
-                gap: 30px;
+                gap: 40px;
                 text-align: center;
             }
 
-            .case-img {
-                height: 250px;
+            .hero-text h1 {
+                font-size: 2.3rem;
             }
 
-            .case-content h3 {
+            .hero-text p {
+                margin: 0 auto 30px auto;
+                font-size: 1.05rem;
+            }
+
+            .hero-image-container {
+                height: 350px;
+            }
+
+            .philosophy {
+                padding: 80px 6%;
+            }
+
+            .philosophy h2 {
+                font-size: 1.6rem;
+                line-height: 1.5;
+            }
+
+            /* במובייל: הפרויקטים זורמים אחד מתחת לשני כמו קטלוג יוקרתי ונקי */
+            .portfolio {
+                padding: 80px 6%;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .portfolio-img {
+                height: 300px;
+            }
+
+            .contact-section {
+                padding: 80px 6%;
+            }
+
+            .contact-container h2 {
                 font-size: 1.9rem;
             }
 
-            .metrics-holder {
-                justify-content: center;
-                gap: 30px;
-            }
-
-            .metric-box h5 {
-                font-size: 2rem;
-            }
-
-            .step-item {
-                margin-top: 20px;
-            }
-
-            .form-box {
-                padding: 30px 20px;
-            }
-
-            .whatsapp-float {
-                bottom: 20px;
-                left: 20px;
-                width: 55px;
-                height: 55px;
-            }
-            .whatsapp-float svg {
-                width: 26px;
-                height: 26px;
+            .minimal-mail-float {
+                bottom: 25px;
+                left: 25px;
+                width: 50px;
+                height: 50px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- סרגל ניווט -->
+    <!-- ניווט עדין -->
     <header>
-        <div class="brand-logo">BOLD<span>.</span></div>
-        <button class="cta-header-btn" onclick="document.getElementById('contact-form').scrollIntoView();">תעשו לי שיחה</button>
+        <div class="logo">ZEN<span>STUDIO</span></div>
+        <ul class="nav-menu">
+            <li><a href="#portfolio">עבודות</a></li>
+            <li><a href="#about">פילוסופיה</a></li>
+            <li><a href="#contact">חיבור</a></li>
+        </ul>
     </header>
 
-    <!-- 1. מסך ה-Hero הראשי -->
+    <!-- מסך פתיחה אוורירי -->
     <section class="hero">
-        <div class="hero-inner reveal">
-            <h1>אנחנו לא עושים עוד פרסום.<br>אנחנו מייצרים <span>אימפריות</span>.</h1>
-            <p>סוכנות קריאייטיב ודיגיטל שבונה מהלכי שיווק אגרסיביים ומבוססי תוצאות. אנחנו לוקחים את העסק שלך, מזקקים את המותג, ומביאים לך לקוחות שרוצים רק אותך.</p>
-            <div class="hero-buttons">
-                <button class="primary-btn" onclick="document.getElementById('contact-form').scrollIntoView();">בואו נפוצץ את העסק 🚀</button>
-                <a href="#case" class="secondary-btn">תראו תוצאות</a>
+        <div class="hero-grid">
+            <div class="hero-text reveal">
+                <h1>יופי שנולד מתוך <em>שקט</em> ומבנה מזוקק.</h1>
+                <p>סטודיו ZEN מתכנן חללי מגורים ומותגי עיצוב ברוח המינימליזם המודרני. אנחנו מאמינים בחומרים טבעיים, אור טבעי ודיוק שמוריד את כל הרעש מהחיים.</p>
+                <button class="zen-btn" onclick="document.getElementById('contact').scrollIntoView();">נתחיל בשיחה עדינה</button>
             </div>
+            <div class="hero-image-container reveal delay-1"></div>
         </div>
     </section>
 
-    <!-- 2. אזור שירותים (סליידר חלק במובייל) -->
-    <section class="services-section">
-        <div class="section-title-area reveal">
-            <span>במה אנחנו מטורפים?</span>
-            <h2>הנשק השיווקי החדש שלך</h2>
-        </div>
-
-        <div class="services-grid">
-            <!-- כרטיסייה 1 -->
-            <div class="service-card reveal delay-1">
-                <div class="icon-box">📣</div>
-                <h3>קמפיינים ממומנים קשוחים</h3>
-                <p>ניהול תקציבי פרסום ב-Meta, Google ו-TikTok עם אסטרטגיית טרגוט קטלנית שמחזירה כל שקל פי 5 ומעלה.</p>
-            </div>
-            <!-- כרטיסייה 2 -->
-            <div class="service-card reveal delay-2">
-                <div class="icon-box">🎬</div>
-                <h3>הפקת קריאייטיב ווידאו (UGC)</h3>
-                <p>תסריטאות, בימוי ועריכת סרטונים קצרים וויראליים שתופסים את העין של הגולש בשנייה הראשונה ולא משחררים.</p>
-            </div>
-            <!-- כרטיסייה 3 -->
-            <div class="service-card reveal delay-3">
-                <div class="service-icon"><div class="icon-box">🧠</div></div>
-                <h3>אסטרטגיית מותג ומיתוג</h3>
-                <p>פיצוח השפה השיווקית, הלוגו, המיצוב והמסרים שיגרמו לעסק שלכם להיראות כמו החברה המובילה בתעשייה.</p>
-            </div>
+    <!-- פילוסופיית ה-Wabi Sabi -->
+    <section id="about" class="philosophy">
+        <div class="philosophy-inner reveal">
+            <span class="section-tag">המהות שלנו</span>
+            <h2>"השלמות אינה מושגת כאשר אין עוד מה להוסיף, אלא כאשר אין עוד דבר שניתן להחסיר."</h2>
         </div>
     </section>
 
-    <!-- 3. סיפור הצלחה (Case Study) -->
-    <section id="case" class="case-study">
-        <div class="case-container">
-            <div class="case-img reveal"></div>
-            <div class="case-content reveal delay-1">
-                <h4>מקרה בוחן חם</h4>
-                <h3>איך לקחנו מותג איקומרס מ-0 למיליון שקל ב-90 יום?</h3>
-                <p>הלקוח הגיע אלינו עם מוצר מעולה אבל קמפיינים מדשדשים. החלפנו לחלוטין את חומרי הגלם הוויזואליים, בנינו משפך שיווקי רב-ערוצי והגענו למספרי שיא בלתי נתפסים.</p>
-                <div class="metrics-holder">
-                    <div class="metric-box">
-                        <h5>+412%</h5>
-                        <p>גידול במכירות האתר</p>
-                    </div>
-                    <div class="metric-box">
-                        <h5>1:6.4</h5>
-                        <p>החזר השקעה (ROAS)</p>
-                    </div>
+    <!-- קטלוג עבודות נקי כמגזין -->
+    <section id="portfolio" class="portfolio">
+        <span class="section-tag" style="text-align: center; margin-bottom: 10px;">חללים נבחרים</span>
+        
+        <div class="portfolio-grid">
+            <!-- פרויקט 1 -->
+            <div class="portfolio-item reveal">
+                <div class="portfolio-img port-1"></div>
+                <div class="portfolio-info">
+                    <h3>בית הנייר // תל אביב</h3>
+                    <p>ארכיטקטורת פנים המשלבת בטון חשוף ועץ אלון בהיר.</p>
+                </div>
+            </div>
+
+            <!-- פרויקט 2 -->
+            <div class="portfolio-item reveal delay-1">
+                <div class="portfolio-img port-2"></div>
+                <div class="portfolio-info">
+                    <h3>דירת המפלט // הרצליה פיתוח</h3>
+                    <p>תכנון נקי המבוסס על מחיצות יפניות ואור שמש מרוכך.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 4. שיטת העבודה שלנו -->
-    <section class="methodology">
-        <div class="section-title-area reveal">
-            <span>הדרך לניצחון</span>
-            <h2>כך נראה התהליך איתנו</h2>
-        </div>
-
-        <div class="steps-container">
-            <div class="step-item reveal delay-1">
-                <div class="step-number">1</div>
-                <h4>פיצוח ואפיון</h4>
-                <p>אנחנו צוללים למספרים שלכם, מנתחים את המתחרים ומגלים איפה הכסף הגדול שלכם מתחבא.</p>
-            </div>
-            <div class="step-item reveal delay-2">
-                <div class="step-number">2</div>
-                <h4>בניית ארסנל קריאייטיב</h4>
-                <p>מפיקים סרטונים, כותבים מודעות ובונים דפי נחיתה מהירים שמיועדים למטרה אחת: להמיר גולשים לקונים.</p>
-            </div>
-            <div class="step-item reveal delay-3">
-                <div class="step-number">3</div>
-                <h4>אופטימיזציה קשוחה</h4>
-                <p>מדליקים את הקמפיינים, עוקבים אחרי הנתונים בכל שעה, ומשפרים ביצועים בזמן אמת כדי לשרוף את השוק.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. הנעה לפעולה וטופס סופי -->
-    <section id="contact-form" class="closing-form-section">
-        <div class="section-title-area reveal" style="margin-bottom: 20px;">
-            <span>התחנה האחרונה שלכם כלקוח קטן</span>
-            <h2>מוכנים לעלות על הרכבת?</h2>
-            <p style="margin: 10px auto 0 auto; color: var(--text-dim);">אנחנו לא עובדים עם כל אחד. השאירו פרטים ונבדוק אם יש התאמה.</p>
-        </div>
-
-        <div class="form-box reveal delay-1">
-            <form onsubmit="event.preventDefault(); alert('הפרטים נשלחו בהצלחה לקבוצת הקריאייטיב! נדבר ב-24 השעות הקרובות.');">
-                <input type="text" placeholder="שם מלא" required>
-                <input type="tel" placeholder="מספר טלפון נייד" required>
-                <textarea placeholder="ספרו לנו בקצרה על העסק שלכם ומה התקציב החודשי לפרסום..."></textarea>
-                <button type="submit" class="primary-btn" style="width: 100%;">שלחו פרטים ונצא לדרך ⚡</button>
+    <!-- טופס יצירת קשר מינימליסטי המבוסס על קווים בלבד -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container reveal">
+            <span class="section-tag">צרו חיבור</span>
+            <h2>בואו נדבר על המרחב שלכם</h2>
+            <p>השאירו פרטים קצרים, ונחזור אליכם לפגישת קפה שקטה בסטודיו.</p>
+            
+            <form onsubmit="event.preventDefault(); alert('תודה על פנייתך. נחזור אליך בהקדם ובשקט.');">
+                <input type="text" class="minimal-input" placeholder="כיצד נקרא לך?" required>
+                <input type="tel" class="minimal-input" placeholder="מספר טלפון ליצירת קשר" required>
+                <input type="email" class="minimal-input" placeholder="כתובת אימייל (אופציונלי)">
+                <button type="submit" class="zen-btn" style="margin-top: 20px; width: 100%;">שליחת הבקשה</button>
             </form>
         </div>
     </section>
 
-    <!-- פוטר סיומת -->
+    <!-- פוטר סיום הדף -->
     <footer>
-        <p>© 2026 BOLD Digital Agency Initiatives. מיוצר בסטנדרט העיצוב הגבוה ביותר בשוק.</p>
+        <p>© 2026 ZEN Studio. חווית יוקרה שקטה בעיצוב ופיתוח קוד.</p>
     </footer>
 
-    <!-- 💬 כפתור וואטסאפ צף קבוע פרימיום ליצירת קשר מהיר -->
-    <!-- פשוט תחליף את ה-0500000000 במספר האמיתי של העסק -->
-    <a href="https://wa.me/972500000000" class="whatsapp-float" target="_blank" title="שלחו לנו הודעה בוואטסאפ">
-        <svg viewBox="0 0 448 512">
-            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+    <!-- ✉️ כפתור אימייל/מכתב צף ומינימליסטי -->
+    <a href="mailto:info@zenstudio.com" class="minimal-mail-float" title="שלחו לנו מכתב">
+        <svg viewBox="0 0 20 20">
+            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
         </svg>
     </a>
 
-    <!-- סקריפט ה-Reveal המתוחכם לגלילה חלקלקה -->
+    <!-- סקריפט ה-Reveal המעודן -->
     <script>
         const revealElements = document.querySelectorAll('.reveal');
         const observer = new IntersectionObserver((entries) => {
@@ -660,7 +498,7 @@
                     entry.target.classList.add('active');
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.08 }); // מופעל מעט מוקדם יותר לחוויה זורמת
 
         revealElements.forEach(el => observer.observe(el));
     </script>
